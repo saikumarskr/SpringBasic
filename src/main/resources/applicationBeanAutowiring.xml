@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean id="feature" class="com.example.autowire.Features">
+        <property name="brand" value="tesla"/>
+        <property name="colour" value="Blue"/>
+    </bean>
+
+<!-- In autoWiring by name we have to make the bean name and attribute name same so that spring contain create object -->
+<!--  autowiring by name use setter to declare the obj in the dependency class and setter name also has to be same as bean name -->
+<!--    <bean id="mycar" class="com.example.autowire.Car" autowire="byName"/>-->
+
+
+<!-- In autoWiring by type doesn't need same bean name it check for type and there should be only one bean with the type.
+  if we declare more it shows exception due to now know what to take -->
+<!--    <bean id="mycar" class="com.example.autowire.Car" autowire="byType"/>-->
+
+
+<!-- In autowiring by constructor we use constructor instead of setter and there should be no bean with same obj type which result in error -->
+    <bean id="mycar" class="com.example.autowire.Car" autowire="constructor"/>
+
+
+</beans>

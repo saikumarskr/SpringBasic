@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean id="feature" class="car.example.bean.Features">
+        <property name="brand" value="tesla"/>
+        <property name="colour" value="Blue"/>
+    </bean>
+
+    <bean id="mycar" class="car.example.bean.Car">
+<!--        1) use constructor - constructor Injection -->
+<!--        <constructor-arg ref="feature"/>-->
+<!--        2)use setter - setter injection using ioc by spring-->
+        <property name="features" ref="feature"/>
+    </bean>
+
+</beans>
